@@ -1,0 +1,24 @@
+name = "aisulusia-homepage"
+type = "javascript"
+account_id = "e743c5105b29dd3db72745d7822ce520"
+workers_dev = true
+compatibility_date = "2024-04-17"
+
+pages_build_output_dir = "public"
+
+# For static site hosting
+[env.production]
+name = "aisulusia-homepage-prod"
+routes = [
+  { pattern = "aisulusia.com/*", zone_name = "aisulusia.com" }
+]
+
+# Build configuration
+[build]
+command = "npm run build"
+cwd = "./"
+watch_paths = ["src/**/*"]
+
+[build.upload]
+format = "modules"
+main = "./dist/index.js"

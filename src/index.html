@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LUSIA · AI HUMAN · Powered by AI*SUL</title>
+<meta name="description" content="국내 최초 사이버 여가수 LUSIA. AI HUMAN 플랫폼으로 당신의 일상을 함께하는 디지털 컴패니언." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg:       #fafaf7;   /* 크림 화이트 배경 */
+    --bg-soft:  #f2efe8;   /* 따뜻한 베이지 */
+    --bg-card:  #ffffff;
+    --accent:   #c9a37a;   /* 로즈골드 */
+    --accent-2: #e8d5b7;   /* 라이트 골드 */
+    --text:     #1f1a17;   /* 다크 브라운 */
+    --muted:    #6b6055;
+    --border:   #e5dfd4;
+  }
+  * { -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard Variable', 'Pretendard', 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    font-feature-settings: "ss03", "ss04";
+  }
+  .font-display { font-family: 'Archivo', 'Pretendard Variable', 'Inter', sans-serif; font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; }
+  .font-sans    { font-family: 'Inter', 'Pretendard Variable', sans-serif; letter-spacing: 0; }
+  .font-kor     { font-family: 'Pretendard Variable', 'Pretendard', sans-serif; letter-spacing: -0.01em; }
+  h1, h2, h3, h4 { font-family: 'Archivo', 'Pretendard Variable', sans-serif; }
+  .accent       { color: var(--accent); }
+  .bg-accent    { background: var(--accent); }
+  .border-soft  { border-color: var(--border); }
+  .text-muted   { color: var(--muted); }
+
+  /* 얼굴 크롭 방지 */
+  .hero-img       { object-fit: cover; object-position: 70% 35%; width:100%; height:100%; }
+  .portrait-img   { object-fit: cover; object-position: center 20%; width:100%; height:100%; }
+  .landscape-face { object-fit: cover; object-position: center 30%; width:100%; height:100%; }
+  @media (max-width: 768px) {
+    .hero-img { object-position: 65% 25%; }
+  }
+
+  /* 오버레이 — 화사하게 유지하려고 연하게 */
+  .hero-overlay {
+    background: linear-gradient(90deg, rgba(250,250,247,0.92) 0%, rgba(250,250,247,0.55) 45%, rgba(250,250,247,0.05) 100%);
+  }
+  .hero-bottom {
+    background: linear-gradient(180deg, transparent 60%, rgba(250,250,247,0.7) 100%);
+  }
+  .vision-overlay {
+    background: linear-gradient(180deg, rgba(250,250,247,0.88), rgba(250,250,247,0.92));
+  }
+
+  .marquee { animation: marquee 45s linear infinite; }
+  @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .gallery-item {
+    overflow: hidden; position: relative; border-radius: 4px;
+    box-shadow: 0 2px 12px rgba(31,26,23,0.06);
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-item img { transition: transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1); }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item:hover {
+    box-shadow: 0 8px 24px rgba(31,26,23,0.12);
+  }
+  .gallery-item .gcap {
+    position: absolute; left: 10px; bottom: 10px;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    background: rgba(255,255,255,0.85); color: var(--text);
+    padding: 4px 10px; backdrop-filter: blur(6px); border-radius: 2px;
+    opacity: 0; transform: translateY(8px); transition: all 0.35s;
+    z-index: 10;
+  }
+  .gallery-item:hover .gcap { opacity: 1; transform: translateY(0); }
+  .gallery-item.hidden { display: none; }
+
+  .gf-btn {
+    transition: all 0.3s;
+    color: var(--muted); background: transparent;
+    border: 1px solid var(--border);
+  }
+  .gf-btn:hover { color: var(--text); border-color: var(--text); }
+  .gf-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  nav a       { transition: color 0.3s; color: var(--text); }
+  nav a:hover { color: var(--accent); }
+  nav         { background: rgba(250,250,247,0.85); }
+
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; transition: all 0.4s; cursor: pointer; }
+  .card:hover { box-shadow: 0 10px 40px rgba(31,26,23,0.08); transform: translateY(-4px); }
+  .card:hover .card-cta { color: var(--text); letter-spacing: 0.5em; }
+  .card-cta { transition: all 0.4s; }
+
+  /* Lightbox */
+  .lb-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(31, 26, 23, 0.65); backdrop-filter: blur(16px);
+    display: none; opacity: 0; transition: opacity 0.4s;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .lb-backdrop.open { display: flex; opacity: 1; }
+  .lb-modal {
+    background: var(--bg-card);
+    max-width: 1200px; width: 100%; max-height: 90vh;
+    border-radius: 6px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+    transform: translateY(20px) scale(0.97); transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1.1);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+  }
+  .lb-backdrop.open .lb-modal { transform: translateY(0) scale(1); }
+  .lb-image { position: relative; min-height: 400px; background: var(--bg-soft); overflow: hidden; }
+  .lb-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+  .lb-content { padding: 48px; overflow-y: auto; position: relative; }
+  .lb-close {
+    position: absolute; top: 20px; right: 20px; z-index: 2;
+    width: 40px; height: 40px; border-radius: 50%; background: var(--bg-card);
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.3s; font-size: 18px;
+  }
+  .lb-close:hover { background: var(--text); color: var(--bg); border-color: var(--text); transform: rotate(90deg); }
+  @media (max-width: 768px) {
+    .lb-modal { grid-template-columns: 1fr; max-height: 95vh; }
+    .lb-image { min-height: 280px; }
+    .lb-content { padding: 32px 24px; }
+  }
+  body.lb-open { overflow: hidden; }
+
+  /* Video section */
+  .video-item {
+    position: relative; overflow: hidden; border-radius: 6px; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(31,26,23,0.08);
+    transition: all 0.4s; background: #000;
+  }
+  .video-item:hover { transform: translateY(-4px); box-shadow: 0 10px 40px rgba(31,26,23,0.15); }
+  .video-item img, .video-item video {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 25%;
+    transition: transform 1s;
+  }
+  .video-item:hover img { transform: scale(1.05); }
+  .video-play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 68px; height: 68px; border-radius: 50%;
+    background: rgba(255,255,255,0.95); display: flex; align-items: center; justify-content: center;
+    transition: all 0.4s; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .video-item:hover .video-play {
+    background: var(--accent); transform: translate(-50%, -50%) scale(1.1);
+  }
+  .video-play::after {
+    content: ''; display: block;
+    border-left: 16px solid var(--text); border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+    margin-left: 4px;
+  }
+  .video-item:hover .video-play::after { border-left-color: #fff; }
+  .video-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 16px 20px; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.6));
+    color: #fff; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+  }
+
+  /* Video Lightbox */
+  .vlb { position: fixed; inset: 0; z-index: 110; background: rgba(0,0,0,0.95);
+         display: none; opacity: 0; transition: opacity 0.3s;
+         align-items: center; justify-content: center; padding: 24px; }
+  .vlb.open { display: flex; opacity: 1; }
+  .vlb-wrap { max-width: 1200px; width: 100%; position: relative; }
+  .vlb video { width: 100%; max-height: 80vh; border-radius: 6px; background: #000; }
+  .vlb-close {
+    position: absolute; top: -50px; right: 0;
+    width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.15);
+    color: #fff; border: none; cursor: pointer; font-size: 20px; transition: all 0.3s;
+  }
+  .vlb-close:hover { background: #fff; color: #000; transform: rotate(90deg); }
+  .vlb-title { color: #fff; margin-top: 16px; font-family: 'Archivo', 'Pretendard Variable', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+
+  .hero-title {
+    color: var(--text);
+    text-shadow: 0 2px 20px rgba(250,250,247,0.5);
+  }
+  .dot {
+    color: var(--accent);
+    font-weight: 900;
+    display: inline-block;
+  }
+  h2 .dot, h3 .dot, h4 .dot { color: var(--accent); }
+
+  /* Services 라인 테이블 */
+  .svc-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 280px;
+    gap: 24px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+  }
+  .svc-row:hover { background: rgba(201,163,122,0.05); padding-left: 12px; padding-right: 12px; }
+  .svc-row:hover .svc-arrow { transform: translateX(8px); color: var(--accent); }
+  .svc-row:hover .svc-thumb img { transform: scale(1.05); }
+  .svc-num {
+    font-family: 'Archivo', sans-serif; font-weight: 900;
+    font-size: 14px; letter-spacing: 0.1em; color: var(--muted);
+  }
+  .svc-head h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .svc-head p  { color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .svc-thumb { aspect-ratio: 16/10; overflow: hidden; border-radius: 4px; }
+  .svc-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s; }
+  .svc-arrow {
+    position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+    font-size: 24px; color: var(--muted); transition: all 0.4s;
+  }
+  @media (max-width: 768px) {
+    .svc-row { grid-template-columns: 40px 1fr; gap: 12px; padding: 20px 0; }
+    .svc-thumb { display: none; }
+    .svc-head h3 { font-size: 22px; }
+  }
+
+  input, textarea {
+    background: transparent; color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+  input:focus, textarea:focus { border-color: var(--text); outline: none; }
+  label { color: var(--muted); }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-soft">
+  <div class="max-w-[1600px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+    <a href="#hero" class="font-display text-2xl tracking-wide">AI*SUL</a>
+    <ul class="hidden md:flex gap-8 text-xs tracking-[0.2em] uppercase font-medium">
+      <li><a href="#about">LUSIA</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="relative min-h-screen flex items-center pt-20">
+  <div class="absolute inset-0">
+    <div style="background: linear-gradient(135deg, #c9a37a 0%, #d4b89a 50%, #a48568 100%); width: 100%; height: 100%;"></div>
+    <div class="absolute inset-0 hero-overlay"></div>
+    <div class="absolute inset-0 hero-bottom"></div>
+  </div>
+
+  <div class="relative max-w-[1600px] mx-auto px-6 md:px-12 w-full grid md:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <p class="text-xs tracking-[0.4em] accent mb-6 font-sans">// SINCE 1998</p>
+      <h1 class="font-display text-6xl md:text-8xl lg:text-[9rem] leading-[0.88] mb-8 hero-title">
+        AI<span class="dot">.</span><br/>Human<span class="dot">.</span><br/>Lusia<span class="dot">.</span>
+      </h1>
+      <p class="text-base md:text-lg font-light max-w-xl mb-8 font-kor leading-relaxed text-[var(--text)]">
+        국내 최초 사이버 여가수,<br/>행복한 삶을 위한 당신의 AI 파트너.<br/>
+        <span class="text-muted text-sm">AIU · AI FOR YOU · Powered by AI*SUL</span>
+      </p>
+      <div class="flex gap-4 flex-wrap">
+        <a href="#about" class="bg-[var(--text)] text-[var(--bg)] px-8 py-4 text-xs tracking-[0.3em] uppercase hover:bg-[var(--accent)] transition">Discover</a>
+        <a href="#contact" class="border border-[var(--text)] px-8 py-4 text-xs tracking-[0.3em] uppercase hover:bg-[var(--text)] hover:text-[var(--bg)] transition">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 left-6 md:left-12 text-xs tracking-[0.3em] uppercase text-muted">Scroll ↓</div>
+  <div class="absolute bottom-8 right-6 md:right-12 text-xs tracking-[0.3em] uppercase text-muted">// 000 · LUSIA</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="py-6 overflow-hidden border-y border-soft bg-[var(--bg-soft)]">
+  <div class="marquee whitespace-nowrap flex gap-12 text-4xl md:text-6xl font-display italic">
+    <span class="px-8">AI Human</span><span class="accent px-8">·</span>
+    <span class="px-8">Digital Companion</span><span class="accent px-8">·</span>
+    <span class="px-8">K-Culture</span><span class="accent px-8">·</span>
+    <span class="px-8">Virtual Concert</span><span class="accent px-8">·</span>
+    <span class="px-8">AI Human</span><span class="accent px-8">·</span>
+    <span class="px-8">Digital Companion</span><span class="accent px-8">·</span>
+    <span class="px-8">K-Culture</span><span class="accent px-8">·</span>
+    <span class="px-8">Virtual Concert</span><span class="accent px-8">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 md:py-40 relative">
+  <div class="max-w-[1600px] mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+    <div class="reveal order-2 md:order-1">
+      <p class="text-xs tracking-[0.4em] accent mb-6 font-sans">// WHO IS LUSIA</p>
+      <h2 class="font-display text-5xl md:text-7xl leading-[0.95] mb-8">
+        Digital<span class="dot">.</span><br/>Human<span class="dot">.</span><br/>Reborn<span class="dot">.</span>
+      </h2>
+      <div class="divider my-8"></div>
+      <p class="font-kor text-base leading-loose text-[var(--text)] mb-6">
+        1998년, <span class="accent font-medium">국내 최초 사이버 여가수</span>로 탄생한 류시아.
+        데뷔 앨범 「내가 이 세상에 온 이유」를 시작으로,
+        3집 「Closer」 「하나부터 열까지」까지 음악 활동을 이어오며
+        휴머니즘 철학을 가진 <span class="accent font-medium">디지털 인격체</span>로 진화했습니다.
+      </p>
+      <p class="font-kor text-sm leading-loose text-muted mb-10">
+        인스타그램·틱톡 버추얼 인플루언서, OTT 버추얼 유튜버로 활동하며,
+        스케줄 관리 · K-POP 댄스 교육 · 홈트레이닝 코치 등 AI 앱을 통해 당신의 일상을 함께합니다.
+      </p>
+      <div class="grid grid-cols-3 gap-4 border-t border-soft pt-8">
+        <div><div class="font-display text-4xl accent">1998</div><div class="text-xs tracking-widest uppercase text-muted mt-2">Since</div></div>
+        <div><div class="font-display text-4xl accent">3D</div><div class="text-xs tracking-widest uppercase text-muted mt-2">Digital</div></div>
+        <div><div class="font-display text-4xl accent">AI</div><div class="text-xs tracking-widest uppercase text-muted mt-2">Human</div></div>
+      </div>
+    </div>
+    <div class="reveal order-1 md:order-2 aspect-[3/4] relative overflow-hidden rounded-lg shadow-xl" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 50%, #a48568 100%);"></div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision" class="relative py-24 md:py-40 border-y border-soft overflow-hidden">
+  <div class="absolute inset-0" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%); opacity: 0.15;"></div>
+  <div class="absolute inset-0 vision-overlay"></div>
+  <div class="relative max-w-[1200px] mx-auto px-6 md:px-12 text-center reveal">
+    <p class="text-xs tracking-[0.4em] accent mb-6 font-sans">// VISION</p>
+    <h2 class="font-display text-6xl md:text-9xl leading-[0.9] mb-10">
+      Digital<span class="dot">.</span><br/>Companion<span class="dot">.</span>
+    </h2>
+    <p class="font-kor text-base md:text-lg leading-loose text-[var(--text)] max-w-2xl mx-auto mb-10">
+      디지털 컴패니언을 목표로 <span class="accent font-medium">인간보다 더 휴먼 감성</span>을 가지고,
+      나보다 나를 더 잘 이해하는 대화형 커뮤니케이션이 가능한
+      AI 가상인간 플랫폼 및 메타버스 플랫폼을 구현합니다.
+    </p>
+    <div class="grid grid-cols-3 gap-6 max-w-2xl mx-auto border-t border-soft pt-10">
+      <div><div class="font-display text-3xl accent">AI</div><div class="text-[10px] tracking-widest uppercase text-muted mt-2">가상인간</div></div>
+      <div><div class="font-display text-3xl accent">META</div><div class="text-[10px] tracking-widest uppercase text-muted mt-2">메타버스</div></div>
+      <div><div class="font-display text-3xl accent">AIU</div><div class="text-[10px] tracking-widest uppercase text-muted mt-2">AI For You</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-24 md:py-40 bg-[var(--bg-soft)]">
+  <div class="max-w-[1600px] mx-auto px-6 md:px-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 reveal">
+      <div>
+        <p class="text-xs tracking-[0.4em] accent mb-6 font-sans">// WHAT WE DO</p>
+        <h2 class="font-display text-5xl md:text-7xl leading-[0.95]">Services<br/>& Tech<span class="dot">.</span></h2>
+      </div>
+      <p class="font-kor text-sm text-muted max-w-md mt-6 md:mt-0 leading-relaxed">
+        AI 휴먼 플랫폼부터 K-컬처, 버추얼 콘서트, 무인 키오스크까지 — 차세대 AI 엔터테인먼트 생태계를 구현합니다.
+      </p>
+    </div>
+
+    <div class="border-t border-soft">
+      <div class="svc-row" data-service="ai-human">
+        <div class="svc-num">01</div>
+        <div class="svc-head">
+          <h3>AI Human Lusia<span class="dot">.</span></h3>
+          <p class="font-kor">1998 데뷔 국내 최초 사이버 여가수. 버추얼 인플루언서·유튜버·AI 앱으로 활동하는 디지털 인격체.</p>
+        </div>
+        <div class="svc-thumb" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"></div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-row" data-service="k-culture">
+        <div class="svc-num">02</div>
+        <div class="svc-head">
+          <h3>K-Culture & Beauty<span class="dot">.</span></h3>
+          <p class="font-kor">K-Food · K-Drama · K-Pop · K-Beauty · K-Hangul 종합 포털. SIA 월렛·DAO·NFT 통합 플랫폼.</p>
+        </div>
+        <div class="svc-thumb" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"></div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-row" data-service="concert">
+        <div class="svc-num">03</div>
+        <div class="svc-head">
+          <h3>Virtual Concert<span class="dot">.</span></h3>
+          <p class="font-kor">3D 메타휴먼 기반 실시간 버추얼 콘서트. 팬과 실시간 인터랙션하는 몰입형 공연.</p>
+        </div>
+        <div class="svc-thumb" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"></div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-row" data-service="platform">
+        <div class="svc-num">04</div>
+        <div class="svc-head">
+          <h3>AI Human Platform<span class="dot">.</span></h3>
+          <p class="font-kor">나보다 나를 더 잘 이해하는 대화형 AI 가상인간 플랫폼. 디지털 컴패니언.</p>
+        </div>
+        <div class="svc-thumb" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"></div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-row" data-service="kiosk">
+        <div class="svc-num">05</div>
+        <div class="svc-head">
+          <h3>DID & Kiosk<span class="dot">.</span></h3>
+          <p class="font-kor">무인 호텔·AI SIA 카페·레스토랑 키오스크. 안면인식 기반 AI 무인 서비스.</p>
+        </div>
+        <div class="svc-thumb" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"></div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-row" data-service="gpts">
+        <div class="svc-num">06</div>
+        <div class="svc-head">
+          <h3>GPTs & AI Security<span class="dot">.</span></h3>
+          <p class="font-kor">언어 학습·엔터테인먼트·프로그래밍 GPTs 컬렉션. 리얼타임 반응형 AI 보안 시스템.</p>
+        </div>
+        <div class="svc-thumb" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"></div>
+        <span class="svc-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE LIGHTBOX -->
+<div id="lb" class="lb-backdrop" role="dialog" aria-modal="true">
+  <div class="lb-modal">
+    <div class="lb-image" style="background: linear-gradient(135deg, #c9a37a 0%, #a48568 100%);"><img id="lb-img" src="" alt="" /></div>
+    <div class="lb-content font-kor">
+      <button class="lb-close" aria-label="Close">×</button>
+      <p class="text-xs tracking-[0.4em] accent mb-4 font-sans" id="lb-index">// 00</p>
+      <h3 class="font-display text-4xl md:text-5xl leading-tight mb-6" id="lb-title"></h3>
+      <p class="text-base leading-loose text-[var(--text)] mb-8" id="lb-desc"></p>
+      <div class="divider mb-6"></div>
+      <p class="text-xs tracking-[0.3em] uppercase text-muted mb-4">Key Features</p>
+      <ul id="lb-features" class="space-y-3 text-sm mb-10"></ul>
+      <div class="flex gap-3 flex-wrap">
+        <a href="#contact" class="lb-link-close bg-[var(--text)] text-[var(--bg)] px-6 py-3 text-xs tracking-[0.3em] uppercase hover:bg-[var(--accent)] transition">Contact →</a>
+        <a href="#gallery" class="lb-link-close border border-[var(--text)] px-6 py-3 text-xs tracking-[0.3em] uppercase hover:bg-[var(--text)] hover:text-[var(--bg)] transition">Gallery</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="py-24 md:py-40 border-t border-soft">
+  <div class="max-w-[1600px] mx-auto px-6 md:px-12">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 reveal">
+      <div>
+        <p class="text-xs tracking-[0.4em] accent mb-6 font-sans">// GALLERY</p>
+        <h2 class="font-display text-5xl md:text-7xl leading-[0.95]">Photo Works<span class="dot">.</span></h2>
+      </div>
+      <p class="text-xs tracking-widest uppercase text-muted mt-4 md:mt-0">Lusia in Action</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div id="gallery-filters" class="flex flex-wrap gap-2 md:gap-3 mb-10 reveal">
+      <button data-filter="all"     class="gf-btn active text-xs tracking-[0.3em] uppercase px-5 py-2">All</button>
+      <button data-filter="fashion" class="gf-btn text-xs tracking-[0.3em] uppercase px-5 py-2">Fashion</button>
+      <button data-filter="beauty"  class="gf-btn text-xs tracking-[0.3em] uppercase px-5 py-2">Beauty</button>
+      <button data-filter="luxury"  class="gf-btn text-xs tracking-[0.3em] uppercase px-5 py-2">Luxury</button>
+      <button data-filter="nature"  class="gf-btn text-xs tracking-[0.3em] uppercase px-5 py-2">Nature</button>
+      <button data-filter="stage"   class="gf-btn text-xs tracking-[0.3em] uppercase px-5 py-2">Stage</button>
+      <button data-filter="cinema"  class="gf-btn text-xs tracking-[0.3em] uppercase px-5 py-2">Cinema</button>
+    </div>
+
+    <!-- GRID -->
+    <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+      <!-- FASHION -->
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Fashion</span></div>
+      <!-- BEAUTY -->
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Beauty</span></div>
+      <!-- LUXURY -->
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Luxury</span></div>
+      <!-- NATURE -->
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Nature</span></div>
+      <!-- STAGE -->
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Stage</span></div>
+      <!-- CINEMA -->
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><span class="gcap">Cinema</span></div>
+    </div>
+
+    <div class="text-center mt-10 text-xs tracking-widest uppercase text-muted" id="gallery-count">72 Photos · 6 Categories</div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video" class="py-24 md:py-40 border-t border-soft bg-[var(--bg-soft)]">
+  <div class="max-w-[1600px] mx-auto px-6 md:px-12">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 reveal">
+      <div>
+        <p class="text-xs tracking-[0.4em] accent mb-6 font-sans">// VIDEO CONTENT</p>
+        <h2 class="font-display text-5xl md:text-7xl leading-[0.95]">Motion Works<span class="dot">.</span></h2>
+      </div>
+      <p class="font-kor text-sm text-muted mt-4 md:mt-0 max-w-sm leading-relaxed">댄스 · 뮤직비디오 · 브랜드 캠페인 · AI 제너레이티브까지. 움직이는 LUSIA.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="video-item aspect-[3/4] md:col-span-2 md:row-span-2 md:aspect-auto" data-video="perfume" style="background: linear-gradient(135deg, #c9a37a 0%, #8d6e52 100%);"><div class="video-play"></div><div class="video-label">LUSIA × Snowtox Perfume</div></div>
+      <div class="video-item aspect-[3/4]" data-video="snow" style="background: linear-gradient(135deg, #d4b89a 0%, #9d7e5d 100%);"><div class="video-play"></div><div class="video-label">Snow Lusia</div></div>
+      <div class="video-item aspect-[3/4]" data-video="dance" style="background: linear-gradient(135deg, #e8d5b7 0%, #a48568 100%);"><div class="video-play"></div><div class="video-label">Dance</div></div>
+      <div class="video-item aspect-[3/4]" data-video="ai_generated" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><div class="video-play"></div><div class="video-label">AI Motion</div></div>
+      <div class="video-item aspect-[3/4]" data-video="intro" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><div class="video-play"></div><div class="video-label">Intro Film</div></div>
+      <div class="video-item aspect-[3/4]" data-video="practice" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><div class="video-play"></div><div class="video-label">On The Road</div></div>
+      <div class="video-item aspect-[3/4]" data-video="lifestyle" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><div class="video-play"></div><div class="video-label">Cinematic</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO LIGHTBOX -->
+<div id="vlb" class="vlb" role="dialog" aria-modal="true">
+  <div class="vlb-wrap">
+    <button class="vlb-close" aria-label="Close">×</button>
+    <video id="vlb-video" controls playsinline></video>
+    <div class="vlb-title" id="vlb-title"></div>
+  </div>
+</div>
+
+<!-- CEO MESSAGE -->
+<section class="py-24 md:py-40 bg-[var(--bg-soft)] border-y border-soft">
+  <div class="max-w-[1000px] mx-auto px-6 md:px-12 text-center reveal">
+    <p class="text-xs tracking-[0.4em] accent mb-10 font-sans">// CEO MESSAGE</p>
+    <p class="font-kor text-xl md:text-3xl leading-relaxed italic text-[var(--text)] mb-10">
+      "AI 휴먼의 시대가 왔습니다. 텍스트와 이미지를 넘어,
+      <span class="accent not-italic font-medium">인간에게 좀 더 편안하고 익숙한 대화</span>를 통해
+      정보를 전달하는 AI 휴먼이 새로운 비즈니스의 리더가 될 것입니다."
+    </p>
+    <div class="divider my-10 max-w-xs mx-auto"></div>
+    <p class="text-sm tracking-widest uppercase font-medium">Yang Su-Hyun</p>
+    <p class="text-xs tracking-widest uppercase text-muted mt-1">Founder & CEO · AI*SUL</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 md:py-40">
+  <div class="max-w-[1600px] mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 md:gap-20">
+    <div class="reveal">
+      <p class="text-xs tracking-[0.4em] accent mb-6 font-sans">// CONTACT</p>
+      <h2 class="font-display text-5xl md:text-7xl leading-[0.95] mb-10">
+        Let's<br/>Talk<span class="dot">,</span>
+      </h2>
+      <p class="font-kor text-base text-muted leading-loose mb-10">
+        궁금하신 사항이 있으시면 문의해 주세요.<br/>담당자가 자세하게 안내해드립니다.
+      </p>
+      <div class="space-y-6 border-t border-soft pt-8">
+        <div>
+          <div class="text-xs tracking-[0.3em] uppercase text-muted mb-2">Address</div>
+          <div class="font-kor">서울특별시 강남구 봉은사로26길7<br/>유진빌딩 4·5층 · 9호선 언주역 8번 출구</div>
+        </div>
+        <div>
+          <div class="text-xs tracking-[0.3em] uppercase text-muted mb-2">Business</div>
+          <div>partnership@aisul.ai</div>
+        </div>
+        <div>
+          <div class="text-xs tracking-[0.3em] uppercase text-muted mb-2">Press</div>
+          <div>press@aisul.ai</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <form class="space-y-6" onsubmit="event.preventDefault(); alert('문의가 접수되었습니다. 곧 연락드리겠습니다.');">
+        <div>
+          <label class="text-xs tracking-[0.3em] uppercase mb-2 block">Name</label>
+          <input type="text" required class="w-full py-3" />
+        </div>
+        <div>
+          <label class="text-xs tracking-[0.3em] uppercase mb-2 block">Email</label>
+          <input type="email" required class="w-full py-3" />
+        </div>
+        <div>
+          <label class="text-xs tracking-[0.3em] uppercase mb-2 block">Company</label>
+          <input type="text" class="w-full py-3" />
+        </div>
+        <div>
+          <label class="text-xs tracking-[0.3em] uppercase mb-2 block">Message</label>
+          <textarea rows="5" required class="w-full py-3 resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-[var(--text)] text-[var(--bg)] py-4 text-xs tracking-[0.4em] uppercase hover:bg-[var(--accent)] transition">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-soft py-12 bg-[var(--bg-soft)]">
+  <div class="max-w-[1600px] mx-auto px-6 md:px-12">
+    <div class="flex flex-col md:flex-row justify-between gap-8 mb-10">
+      <div>
+        <div class="font-display text-3xl mb-4">AI*SUL</div>
+        <p class="text-sm text-muted font-kor max-w-xs leading-relaxed">AI FOR YOU · Creating Your Future!<br/>나보다 나를 더 잘 이해하는 AI Leading Company</p>
+      </div>
+      <div class="grid grid-cols-3 gap-8 text-xs tracking-widest uppercase">
+        <div>
+          <div class="text-muted mb-4">Lusia</div>
+          <ul class="space-y-2"><li><a href="#about">Story</a></li><li><a href="#vision">Vision</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#video">Video</a></li></ul>
+        </div>
+        <div>
+          <div class="text-muted mb-4">Business</div>
+          <ul class="space-y-2"><li><a href="#services">Services</a></li><li><a href="#services">K-Culture</a></li><li><a href="#services">AI Platform</a></li></ul>
+        </div>
+        <div>
+          <div class="text-muted mb-4">Company</div>
+          <ul class="space-y-2"><li><a href="#contact">Contact</a></li><li><a href="#contact">Location</a></li><li><a href="#contact">IR</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="divider mb-6"></div>
+    <div class="flex flex-col md:flex-row justify-between text-xs tracking-widest uppercase text-muted">
+      <div>© 2026 LUSIA · Powered by AI*SUL · All Rights Reserved</div>
+      <div>Seoul · Korea</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Service Lightbox
+  const services = {
+    'ai-human': {
+      index: '// 01',
+      title: 'AI Human Lusia',
+      image: '',
+      desc: '1998년, 국내 최초 사이버 여가수로 데뷔한 류시아는 휴머니즘 철학을 가진 디지털 인격체로 진화했습니다. 3집까지 이어지는 음악 활동과 버추얼 인플루언서·유튜버 활동을 통해 팬들과 소통합니다.',
+      features: [
+        '1998 데뷔 · 국내 최초 사이버 여가수',
+        '인스타그램·틱톡 버추얼 인플루언서',
+        'OTT 버추얼 유튜버 활동',
+        'AI 앱 기반 일상 파트너 (스케줄·댄스·홈트)',
+        '대화형 감성 커뮤니케이션'
+      ]
+    },
+    'k-culture': {
+      index: '// 02',
+      title: 'K-Culture & Beauty',
+      image: '',
+      desc: 'K-Food · K-Drama · K-Pop · K-Beauty · K-Hangul을 아우르는 K-컬처 종합 포털. 사이버 휴먼 LUSIA가 한류 콘텐츠를 글로벌에 전파하며, SIA Wallet·DAO 거버넌스·NFT가 통합된 차별화된 플랫폼을 제공합니다.',
+      features: [
+        'LUSIA APP — K-컬처 종합 포털',
+        'SIA Wallet — 토큰·포인트·NFT 전자지갑',
+        'DAO for K-Culture — 투표권·SIA 토큰 보상',
+        'K-Hangul — 한국어 학습 플랫폼',
+        '영상·커뮤니티·테마 투어·쇼핑몰 통합'
+      ]
+    },
+    'concert': {
+      index: '// 03',
+      title: 'Virtual Concert',
+      image: '',
+      desc: '3D 메타휴먼 기반의 실시간 버추얼 콘서트 생태계. 공연 참여자, 메타버스 공연장, 셀럽, 그리고 류시아가 함께하는 전용 공연장을 구현합니다. 관객 참여형 인터랙티브 무대로 새로운 공연 경험을 선사합니다.',
+      features: [
+        '3D Metahuman · 리얼타임 & 시네마틱 영상',
+        '메타버스 공연장 · 글로벌 팬과 실시간 소통',
+        '인터랙티브 스테이지 · 관객 반응 실시간 반영',
+        '셀럽과 AI 휴먼이 함께하는 하이브리드 공연',
+        '몰입형 3D 아바타 공연 경험'
+      ]
+    },
+    'platform': {
+      index: '// 04',
+      title: 'AI Human Platform',
+      image: '',
+      desc: '머신러닝과 딥러닝 알고리즘을 활용하여 인간 같은 대화를 생성하는 반응형 AI 플랫폼. AI 챗봇, OTT, SNS 메신저, 핀테크, 메타버스, 게이밍, NFT까지 아우르는 차세대 디지털 컴패니언 플랫폼입니다.',
+      features: [
+        'AI Interface · 대화·감정·커뮤니케이션·이미지',
+        'NEO SNS — ChatGPT·Bing·Co-Pilot 통합',
+        'ONLY MY AI · 나만의 AI 파트너 커스터마이징',
+        'SBT 기반 개인 데이터 보호',
+        'AI 이미지·비디오·STT/TTS 통합 생성'
+      ]
+    },
+    'kiosk': {
+      index: '// 05',
+      title: 'DID & Kiosk',
+      image: '',
+      desc: 'UAE 아부다비 WTCAD K-Town 프로젝트를 중심으로, 한국 문화와 AI 기술이 결합된 글로벌 K-컬처 복합 공간을 구현합니다. AI 3D 메타휴먼이 안면인식 기반 무인 서비스를 제공합니다.',
+      features: [
+        '무인 호텔 · AI 안면인식 체크인·체크아웃',
+        'AI SIA 카페 · 음성 주문·맞춤 추천',
+        '레스토랑 키오스크 · 상황 인지 메뉴 제안',
+        'UAE WTCAD K-Town 전략적 파트너십',
+        '게이미피케이션 기반 주문 시스템'
+      ]
+    },
+    'gpts': {
+      index: '// 06',
+      title: 'GPTs & AI Security',
+      image: '',
+      desc: '류시아가 직접 만들어 OpenAI에 등록한 다양한 GPTs 컬렉션과, AI 3D 캐릭터 기반 리얼타임 반응형 보안 시스템. 언어 학습부터 엔터테인먼트, 프로그래밍까지 전용 앱 출시 준비 중입니다.',
+      features: [
+        'Today\'s Sentence · 한·영·중·스·포 5개국 학습',
+        'MBTI Test · Tarot GPT · Weather · AI Girlfriend',
+        'genPOST · genCOMMENTS · Python GPT',
+        'AI 보안 · 비품 안내·유출 관리',
+        '모션 트래킹 알림 · 룸서비스 연동'
+      ]
+    }
+  };
+
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lb-img');
+  const lbIndex = document.getElementById('lb-index');
+  const lbTitle = document.getElementById('lb-title');
+  const lbDesc = document.getElementById('lb-desc');
+  const lbFeatures = document.getElementById('lb-features');
+
+  function openLightbox(key) {
+    const s = services[key];
+    if (!s) return;
+    lbImg.src = s.image;
+    lbImg.alt = s.title;
+    lbIndex.textContent = s.index;
+    lbTitle.textContent = s.title;
+    lbDesc.textContent = s.desc;
+    lbFeatures.innerHTML = s.features.map(f =>
+      `<li class="flex gap-3 items-start"><span class="accent mt-1">●</span><span>${f}</span></li>`
+    ).join('');
+    lb.classList.add('open');
+    document.body.classList.add('lb-open');
+  }
+  function closeLightbox() {
+    lb.classList.remove('open');
+    document.body.classList.remove('lb-open');
+  }
+
+  document.querySelectorAll('[data-service]').forEach(card => {
+    card.addEventListener('click', () => openLightbox(card.dataset.service));
+  });
+  document.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+  document.querySelectorAll('.lb-link-close').forEach(a => a.addEventListener('click', closeLightbox));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // Video Lightbox
+  const videos = {
+    perfume:      { title: 'LUSIA × Snowtox Perfume', src: 'video/perfume.mp4' },
+    snow:         { title: 'Snow Lusia',              src: 'video/snow.mp4' },
+    dance:        { title: 'Dance Performance',       src: 'video/dance.mp4' },
+    ai_generated: { title: 'AI Motion',               src: 'video/ai_generated.mp4' },
+    intro:        { title: 'Intro Film',              src: 'video/intro.mp4' },
+    practice:     { title: 'On The Road',             src: 'video/practice.mp4' },
+    lifestyle:    { title: 'Cinematic',               src: 'video/lifestyle.mp4' }
+  };
+  const vlb = document.getElementById('vlb');
+  const vlbVideo = document.getElementById('vlb-video');
+  const vlbTitle = document.getElementById('vlb-title');
+
+  function openVideo(key) {
+    const v = videos[key];
+    if (!v) return;
+    vlbVideo.src = v.src;
+    vlbTitle.textContent = v.title;
+    vlb.classList.add('open');
+    document.body.classList.add('lb-open');
+    vlbVideo.play().catch(() => {});
+  }
+  function closeVideo() {
+    vlbVideo.pause();
+    vlbVideo.removeAttribute('src');
+    vlbVideo.load();
+    vlb.classList.remove('open');
+    document.body.classList.remove('lb-open');
+  }
+  document.querySelectorAll('.video-item').forEach(item => {
+    item.addEventListener('click', () => openVideo(item.dataset.video));
+  });
+  document.querySelector('.vlb-close').addEventListener('click', closeVideo);
+  vlb.addEventListener('click', e => { if (e.target === vlb) closeVideo(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && vlb.classList.contains('open')) closeVideo(); });
+
+  // Gallery filter
+  const filterBtns = document.querySelectorAll('#gallery-filters .gf-btn');
+  const galleryItems = document.querySelectorAll('#gallery-grid .gallery-item');
+  const counter = document.getElementById('gallery-count');
+  const catLabels = { all:'All', fashion:'Fashion', beauty:'Beauty', luxury:'Luxury', nature:'Nature', stage:'Stage', cinema:'Cinema' };
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      let visible = 0;
+      galleryItems.forEach(item => {
+        const match = (f === 'all' || item.dataset.cat === f);
+        item.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+      counter.textContent = visible + ' Photos · ' + catLabels[f];
+    });
+  });
+</script>
+
+</body>
+</html>

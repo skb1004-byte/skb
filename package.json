@@ -1,0 +1,23 @@
+{
+  "name": "aisulusia-homepage",
+  "version": "1.0.0",
+  "description": "Aisulusia Homepage - Modern responsive website",
+  "main": "src/index.html",
+  "scripts": {
+    "dev": "npx http-server src -p 8000",
+    "build": "npm run copy-files",
+    "copy-files": "mkdir -p public && cp src/index.html src/styles.css src/script.js public/ && cp -r src/video public/ 2>/dev/null || true",
+    "preview": "npx http-server public -p 8000"
+  },
+  "keywords": [
+    "aisulusia",
+    "homepage",
+    "cloudflare-pages"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cloudflare/wrangler": "^1.21.0",
+    "http-server": "^14.1.1"
+  }
+}
