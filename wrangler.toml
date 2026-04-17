@@ -1,4 +1,4 @@
-name = "aisulusia-homepage"
+name = "lusia-homepage"
 type = "javascript"
 account_id = "e743c5105b29dd3db72745d7822ce520"
 workers_dev = true
@@ -8,7 +8,7 @@ pages_build_output_dir = "public"
 
 # For static site hosting
 [env.production]
-name = "aisulusia-homepage-prod"
+name = "lusia-homepage-prod"
 routes = [
   { pattern = "aisulusia.com/*", zone_name = "aisulusia.com" }
 ]
