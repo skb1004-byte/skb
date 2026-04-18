@@ -66,24 +66,15 @@
   .reveal { opacity: 0; transform: translateY(24px); transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1); }
   .reveal.in { opacity: 1; transform: translateY(0); }
 
-  .gallery-item {
-    overflow: hidden; position: relative; border-radius: 4px;
-    box-shadow: 0 2px 12px rgba(31,26,23,0.06);
-    background-size: cover; background-position: center;
-    display: flex; align-items: center; justify-content: center;
-  }
+  .gallery-item { overflow: hidden; position: relative; border-radius: 4px; box-shadow: 0 2px 12px rgba(31,26,23,0.06); }
   .gallery-item img { transition: transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1); }
   .gallery-item:hover img { transform: scale(1.06); }
-  .gallery-item:hover {
-    box-shadow: 0 8px 24px rgba(31,26,23,0.12);
-  }
   .gallery-item .gcap {
     position: absolute; left: 10px; bottom: 10px;
     font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
     background: rgba(255,255,255,0.85); color: var(--text);
     padding: 4px 10px; backdrop-filter: blur(6px); border-radius: 2px;
     opacity: 0; transform: translateY(8px); transition: all 0.35s;
-    z-index: 10;
   }
   .gallery-item:hover .gcap { opacity: 1; transform: translateY(0); }
   .gallery-item.hidden { display: none; }
@@ -253,15 +244,17 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#video">Video</a></li>
+      <li><a href="#gallery" class="shop-link">Shop</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <a href="#gallery" class="text-xs tracking-[0.2em] uppercase border border-[var(--accent)] text-[var(--accent)] px-4 py-2 hover:bg-[var(--accent)] hover:text-[var(--bg)] transition">Shop</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <section id="hero" class="relative min-h-screen flex items-center pt-20">
   <div class="absolute inset-0">
-    <div style="background: linear-gradient(135deg, #c9a37a 0%, #d4b89a 50%, #a48568 100%); width: 100%; height: 100%;"></div>
+    <img src="images/hero.jpg" alt="LUSIA AI HUMAN" class="hero-img" />
     <div class="absolute inset-0 hero-overlay"></div>
     <div class="absolute inset-0 hero-bottom"></div>
   </div>
@@ -326,14 +319,21 @@
         <div><div class="font-display text-4xl accent">AI</div><div class="text-xs tracking-widest uppercase text-muted mt-2">Human</div></div>
       </div>
     </div>
-    <div class="reveal order-1 md:order-2 aspect-[3/4] relative overflow-hidden rounded-lg shadow-xl" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 50%, #a48568 100%);"></div>
+    <div class="reveal order-1 md:order-2 aspect-[3/4] relative overflow-hidden rounded-lg shadow-xl">
+      <img src="images/about.jpg" alt="LUSIA Portrait" class="portrait-img" />
+      <div class="absolute bottom-6 left-6 text-xs tracking-[0.3em] uppercase bg-white/85 backdrop-blur px-3 py-2 rounded-sm text-[var(--text)]">
+        Profile · AI Human
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- VISION -->
 <section id="vision" class="relative py-24 md:py-40 border-y border-soft overflow-hidden">
-  <div class="absolute inset-0" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%); opacity: 0.15;"></div>
-  <div class="absolute inset-0 vision-overlay"></div>
+  <div class="absolute inset-0">
+    <img src="images/vision.jpg" alt="" class="w-full h-full object-cover opacity-30" />
+    <div class="absolute inset-0 vision-overlay"></div>
+  </div>
   <div class="relative max-w-[1200px] mx-auto px-6 md:px-12 text-center reveal">
     <p class="text-xs tracking-[0.4em] accent mb-6 font-sans">// VISION</p>
     <h2 class="font-display text-6xl md:text-9xl leading-[0.9] mb-10">
@@ -372,7 +372,7 @@
           <h3>AI Human Lusia<span class="dot">.</span></h3>
           <p class="font-kor">1998 데뷔 국내 최초 사이버 여가수. 버추얼 인플루언서·유튜버·AI 앱으로 활동하는 디지털 인격체.</p>
         </div>
-        <div class="svc-thumb" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"></div>
+        <div class="svc-thumb"><img src="images/profile.jpg" alt="AI Human Lusia" /></div>
         <span class="svc-arrow">→</span>
       </div>
       <div class="svc-row" data-service="k-culture">
@@ -381,7 +381,7 @@
           <h3>K-Culture & Beauty<span class="dot">.</span></h3>
           <p class="font-kor">K-Food · K-Drama · K-Pop · K-Beauty · K-Hangul 종합 포털. SIA 월렛·DAO·NFT 통합 플랫폼.</p>
         </div>
-        <div class="svc-thumb" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"></div>
+        <div class="svc-thumb"><img src="images/gallery/beauty/beauty_01.jpg" alt="K-Culture" /></div>
         <span class="svc-arrow">→</span>
       </div>
       <div class="svc-row" data-service="concert">
@@ -390,7 +390,7 @@
           <h3>Virtual Concert<span class="dot">.</span></h3>
           <p class="font-kor">3D 메타휴먼 기반 실시간 버추얼 콘서트. 팬과 실시간 인터랙션하는 몰입형 공연.</p>
         </div>
-        <div class="svc-thumb" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"></div>
+        <div class="svc-thumb"><img src="images/service_concert.jpg" alt="Virtual Concert" /></div>
         <span class="svc-arrow">→</span>
       </div>
       <div class="svc-row" data-service="platform">
@@ -399,7 +399,7 @@
           <h3>AI Human Platform<span class="dot">.</span></h3>
           <p class="font-kor">나보다 나를 더 잘 이해하는 대화형 AI 가상인간 플랫폼. 디지털 컴패니언.</p>
         </div>
-        <div class="svc-thumb" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"></div>
+        <div class="svc-thumb"><img src="images/vision.jpg" alt="AI Platform" /></div>
         <span class="svc-arrow">→</span>
       </div>
       <div class="svc-row" data-service="kiosk">
@@ -408,7 +408,7 @@
           <h3>DID & Kiosk<span class="dot">.</span></h3>
           <p class="font-kor">무인 호텔·AI SIA 카페·레스토랑 키오스크. 안면인식 기반 AI 무인 서비스.</p>
         </div>
-        <div class="svc-thumb" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"></div>
+        <div class="svc-thumb"><img src="images/gallery/luxury/luxury_01.jpg" alt="Kiosk" /></div>
         <span class="svc-arrow">→</span>
       </div>
       <div class="svc-row" data-service="gpts">
@@ -417,7 +417,7 @@
           <h3>GPTs & AI Security<span class="dot">.</span></h3>
           <p class="font-kor">언어 학습·엔터테인먼트·프로그래밍 GPTs 컬렉션. 리얼타임 반응형 AI 보안 시스템.</p>
         </div>
-        <div class="svc-thumb" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"></div>
+        <div class="svc-thumb"><img src="images/hero_alt2.jpg" alt="GPTs" /></div>
         <span class="svc-arrow">→</span>
       </div>
     </div>
@@ -427,7 +427,7 @@
 <!-- SERVICE LIGHTBOX -->
 <div id="lb" class="lb-backdrop" role="dialog" aria-modal="true">
   <div class="lb-modal">
-    <div class="lb-image" style="background: linear-gradient(135deg, #c9a37a 0%, #a48568 100%);"><img id="lb-img" src="" alt="" /></div>
+    <div class="lb-image"><img id="lb-img" src="" alt="" /></div>
     <div class="lb-content font-kor">
       <button class="lb-close" aria-label="Close">×</button>
       <p class="text-xs tracking-[0.4em] accent mb-4 font-sans" id="lb-index">// 00</p>
@@ -469,83 +469,83 @@
     <!-- GRID -->
     <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
       <!-- FASHION -->
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_01.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_02.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_03.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_04.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_05.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_06.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_07.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_08.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_09.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_10.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_11.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="fashion" style="background-image: url('/images/gallery/fashion/fashion_12.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_01.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_02.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_03.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_04.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_05.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_06.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_07.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_08.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_09.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_10.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_11.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="fashion"><img src="images/gallery/fashion/fashion_12.jpg" alt="Fashion" class="portrait-img"/><span class="gcap">Fashion</span></div>
       <!-- BEAUTY -->
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_01.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_02.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_03.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_04.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_05.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_06.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_07.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_08.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_09.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_10.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_11.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="beauty" style="background-image: url('/images/gallery/beauty/beauty_12.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_01.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_02.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_03.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_04.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_05.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_06.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_07.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_08.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_09.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_10.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_11.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="beauty"><img src="images/gallery/beauty/beauty_12.jpg" alt="Beauty" class="portrait-img"/><span class="gcap">Beauty</span></div>
       <!-- LUXURY -->
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_01.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_02.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_03.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_04.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_05.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_06.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_07.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_08.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_09.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_10.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_11.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="luxury" style="background-image: url('/images/gallery/luxury/luxury_12.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_01.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_02.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_03.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_04.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_05.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_06.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_07.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_08.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_09.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_10.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_11.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="luxury"><img src="images/gallery/luxury/luxury_12.jpg" alt="Luxury" class="portrait-img"/><span class="gcap">Luxury</span></div>
       <!-- NATURE -->
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_01.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_02.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_03.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_04.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_05.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_06.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_07.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_08.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_09.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_10.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_11.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="nature" style="background-image: url('/images/gallery/nature/nature_12.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_01.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_02.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_03.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_04.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_05.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_06.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_07.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_08.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_09.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_10.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_11.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="nature"><img src="images/gallery/nature/nature_12.jpg" alt="Nature" class="landscape-face"/><span class="gcap">Nature</span></div>
       <!-- STAGE -->
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_01.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_02.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_03.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_04.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_05.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_06.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_07.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_08.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_09.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_10.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_11.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="stage" style="background-image: url('/images/gallery/stage/stage_12.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_01.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_02.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_03.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_04.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_05.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_06.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_07.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_08.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_09.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_10.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_11.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="stage"><img src="images/gallery/stage/stage_12.jpg" alt="Stage" class="portrait-img"/><span class="gcap">Stage</span></div>
       <!-- CINEMA -->
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_01.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_02.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_03.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_04.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_05.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_06.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_07.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_08.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_09.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_10.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_11.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
-      <div class="gallery-item aspect-[3/4]" data-cat="cinema" style="background-image: url('/images/gallery/cinema/cinema_12.jpg'); background-size: cover; background-position: center; background-color: #e8d5b7;"><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_01.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_02.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_03.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_04.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_05.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_06.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_07.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_08.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_09.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_10.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_11.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
+      <div class="gallery-item aspect-[3/4]" data-cat="cinema"><img src="images/gallery/cinema/cinema_12.jpg" alt="Cinema" class="landscape-face"/><span class="gcap">Cinema</span></div>
     </div>
 
     <div class="text-center mt-10 text-xs tracking-widest uppercase text-muted" id="gallery-count">72 Photos · 6 Categories</div>
@@ -564,13 +564,41 @@
     </div>
 
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="video-item aspect-[3/4] md:col-span-2 md:row-span-2 md:aspect-auto" data-video="perfume" style="background: linear-gradient(135deg, #c9a37a 0%, #8d6e52 100%);"><div class="video-play"></div><div class="video-label">LUSIA × Snowtox Perfume</div></div>
-      <div class="video-item aspect-[3/4]" data-video="snow" style="background: linear-gradient(135deg, #d4b89a 0%, #9d7e5d 100%);"><div class="video-play"></div><div class="video-label">Snow Lusia</div></div>
-      <div class="video-item aspect-[3/4]" data-video="dance" style="background: linear-gradient(135deg, #e8d5b7 0%, #a48568 100%);"><div class="video-play"></div><div class="video-label">Dance</div></div>
-      <div class="video-item aspect-[3/4]" data-video="ai_generated" style="background: linear-gradient(135deg, #b89968 0%, #8d6e52 100%);"><div class="video-play"></div><div class="video-label">AI Motion</div></div>
-      <div class="video-item aspect-[3/4]" data-video="intro" style="background: linear-gradient(135deg, #c9a37a 0%, #9d7e5d 100%);"><div class="video-play"></div><div class="video-label">Intro Film</div></div>
-      <div class="video-item aspect-[3/4]" data-video="practice" style="background: linear-gradient(135deg, #d4b89a 0%, #a48568 100%);"><div class="video-play"></div><div class="video-label">On The Road</div></div>
-      <div class="video-item aspect-[3/4]" data-video="lifestyle" style="background: linear-gradient(135deg, #e8d5b7 0%, #c9a37a 100%);"><div class="video-play"></div><div class="video-label">Cinematic</div></div>
+      <div class="video-item aspect-[3/4] md:col-span-2 md:row-span-2 md:aspect-auto" data-video="perfume">
+        <img src="images/profile.jpg" alt="Perfume" style="object-position: center 15%;" />
+        <div class="video-play"></div>
+        <div class="video-label">LUSIA × Snowtox Perfume</div>
+      </div>
+      <div class="video-item aspect-[3/4]" data-video="snow">
+        <img src="images/hero_alt1.jpg" alt="Snow" />
+        <div class="video-play"></div>
+        <div class="video-label">Snow Lusia</div>
+      </div>
+      <div class="video-item aspect-[3/4]" data-video="dance">
+        <img src="images/gallery/stage/stage_01.jpg" alt="Dance" />
+        <div class="video-play"></div>
+        <div class="video-label">Dance</div>
+      </div>
+      <div class="video-item aspect-[3/4]" data-video="ai_generated">
+        <img src="images/vision.jpg" alt="AI Motion" class="landscape-face" />
+        <div class="video-play"></div>
+        <div class="video-label">AI Motion</div>
+      </div>
+      <div class="video-item aspect-[3/4]" data-video="intro">
+        <img src="images/hero.jpg" alt="Intro Film" style="object-position: 70% 30%;" />
+        <div class="video-play"></div>
+        <div class="video-label">Intro Film</div>
+      </div>
+      <div class="video-item aspect-[3/4]" data-video="practice">
+        <img src="images/service_kculture.jpg" alt="On The Road" class="landscape-face" />
+        <div class="video-play"></div>
+        <div class="video-label">On The Road</div>
+      </div>
+      <div class="video-item aspect-[3/4]" data-video="lifestyle">
+        <img src="images/hero_alt2.jpg" alt="Cinematic" class="landscape-face" />
+        <div class="video-play"></div>
+        <div class="video-label">Cinematic</div>
+      </div>
     </div>
   </div>
 </section>
@@ -660,7 +688,7 @@
       <div class="grid grid-cols-3 gap-8 text-xs tracking-widest uppercase">
         <div>
           <div class="text-muted mb-4">Lusia</div>
-          <ul class="space-y-2"><li><a href="#about">Story</a></li><li><a href="#vision">Vision</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#video">Video</a></li></ul>
+          <ul class="space-y-2"><li><a href="#about">Story</a></li><li><a href="#vision">Vision</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#video">Video</a></li><li><a href="#gallery" class="accent">Shop</a></li></ul>
         </div>
         <div>
           <div class="text-muted mb-4">Business</div>
@@ -692,7 +720,7 @@
     'ai-human': {
       index: '// 01',
       title: 'AI Human Lusia',
-      image: '',
+      image: 'images/profile.jpg',
       desc: '1998년, 국내 최초 사이버 여가수로 데뷔한 류시아는 휴머니즘 철학을 가진 디지털 인격체로 진화했습니다. 3집까지 이어지는 음악 활동과 버추얼 인플루언서·유튜버 활동을 통해 팬들과 소통합니다.',
       features: [
         '1998 데뷔 · 국내 최초 사이버 여가수',
@@ -705,7 +733,7 @@
     'k-culture': {
       index: '// 02',
       title: 'K-Culture & Beauty',
-      image: '',
+      image: 'images/gallery/beauty/beauty_01.jpg',
       desc: 'K-Food · K-Drama · K-Pop · K-Beauty · K-Hangul을 아우르는 K-컬처 종합 포털. 사이버 휴먼 LUSIA가 한류 콘텐츠를 글로벌에 전파하며, SIA Wallet·DAO 거버넌스·NFT가 통합된 차별화된 플랫폼을 제공합니다.',
       features: [
         'LUSIA APP — K-컬처 종합 포털',
@@ -718,7 +746,7 @@
     'concert': {
       index: '// 03',
       title: 'Virtual Concert',
-      image: '',
+      image: 'images/service_concert.jpg',
       desc: '3D 메타휴먼 기반의 실시간 버추얼 콘서트 생태계. 공연 참여자, 메타버스 공연장, 셀럽, 그리고 류시아가 함께하는 전용 공연장을 구현합니다. 관객 참여형 인터랙티브 무대로 새로운 공연 경험을 선사합니다.',
       features: [
         '3D Metahuman · 리얼타임 & 시네마틱 영상',
@@ -731,7 +759,7 @@
     'platform': {
       index: '// 04',
       title: 'AI Human Platform',
-      image: '',
+      image: 'images/service_ai.jpg',
       desc: '머신러닝과 딥러닝 알고리즘을 활용하여 인간 같은 대화를 생성하는 반응형 AI 플랫폼. AI 챗봇, OTT, SNS 메신저, 핀테크, 메타버스, 게이밍, NFT까지 아우르는 차세대 디지털 컴패니언 플랫폼입니다.',
       features: [
         'AI Interface · 대화·감정·커뮤니케이션·이미지',
@@ -744,7 +772,7 @@
     'kiosk': {
       index: '// 05',
       title: 'DID & Kiosk',
-      image: '',
+      image: 'images/gallery/luxury/luxury_01.jpg',
       desc: 'UAE 아부다비 WTCAD K-Town 프로젝트를 중심으로, 한국 문화와 AI 기술이 결합된 글로벌 K-컬처 복합 공간을 구현합니다. AI 3D 메타휴먼이 안면인식 기반 무인 서비스를 제공합니다.',
       features: [
         '무인 호텔 · AI 안면인식 체크인·체크아웃',
@@ -757,7 +785,7 @@
     'gpts': {
       index: '// 06',
       title: 'GPTs & AI Security',
-      image: '',
+      image: 'images/hero_alt2.jpg',
       desc: '류시아가 직접 만들어 OpenAI에 등록한 다양한 GPTs 컬렉션과, AI 3D 캐릭터 기반 리얼타임 반응형 보안 시스템. 언어 학습부터 엔터테인먼트, 프로그래밍까지 전용 앱 출시 준비 중입니다.',
       features: [
         'Today\'s Sentence · 한·영·중·스·포 5개국 학습',
