@@ -218,3 +218,6 @@ For issues with:
 ---
 
 **Built for Cloudflare Pages** - Deploy in seconds, scale globally! 🚀
+
+<!-- Test deployment triggered: 2026-04-18 -->
+
