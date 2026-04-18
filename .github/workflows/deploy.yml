@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages
+hname: Deploy to Cloudflare Pages
 
 on:
   push:
@@ -28,4 +28,4 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           projectName: lusia-homepage
           directory: ./public
-          productionBranch: main
+          branch: main
