@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "npx http-server src -p 8000",
     "build": "npm run copy-files",
-    "copy-files": "mkdir -p public && cp src/index.html src/styles.css src/script.js public/ && cp -r src/video public/ 2>/dev/null || true",
+    "copy-files": "mkdir -p public && cp src/index.html src/styles.css src/script.js public/ && cp -r src/video public/ 2>/dev/null && cp -r src/images public/ 2>/dev/null || true",
     "preview": "npx http-server public -p 8000"
   },
   "keywords": [
